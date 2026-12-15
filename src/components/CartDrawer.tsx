@@ -139,6 +139,7 @@ export const CartDrawer: React.FC = () => {
                   alt={item.product.alt}
                   width={72}
                   height={72}
+                  loading="lazy"
                   className="w-18 h-18 rounded-xl object-cover bg-[#F7F1E4] shrink-0"
                 />
                 <div className="flex-1 min-w-0 flex flex-col justify-between">

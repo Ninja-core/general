@@ -47,6 +47,7 @@ export const Blog: React.FC = () => {
             alt={article.coverAlt}
             width={1200}
             height={630}
+            loading="lazy"
             className="w-full aspect-[1200/630] object-cover bg-[#F7F1E4]"
           />
           <div className="p-6 sm:p-10">
@@ -137,6 +138,7 @@ export const Blog: React.FC = () => {
               alt={post.coverAlt}
               width={1200}
               height={630}
+              loading="lazy"
               className="w-full aspect-[1200/630] object-cover bg-[#F7F1E4]"
             />
             <div className="p-5 flex-1 flex flex-col justify-between">

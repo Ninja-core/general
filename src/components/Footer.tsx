@@ -19,6 +19,7 @@ export const Footer: React.FC = () => {
                 alt={ShahAli}
                 width={44}
                 height={44}
+                loading="lazy"
                 className="w-11 h-11 rounded-xl border border-white/15"
               />
               <div>

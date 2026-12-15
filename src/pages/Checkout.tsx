@@ -341,6 +341,7 @@ export const Checkout: React.FC = () => {
                   alt={item.product.alt}
                   width={56}
                   height={56}
+                  loading="lazy"
                   className="w-14 h-14 rounded-xl object-cover bg-[#F7F1E4] shrink-0"
                 />
                 <div className="flex-1 min-w-0">

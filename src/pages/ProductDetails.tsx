@@ -206,6 +206,7 @@ export const ProductDetails: React.FC = () => {
                 alt={product.alt}
                 width={800}
                 height={800}
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
               {product.badge && (

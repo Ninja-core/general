@@ -25,3 +25,6 @@ dist-ssr
 
 # Private business docs
 docs/
+
+# Originals kept locally before the WebP conversion
+backup-images/

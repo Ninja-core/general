@@ -21,6 +21,7 @@ import { CATEGORIES, FESTIVAL_PILLS } from '../data/categories';
 import { PRODUCTS } from '../data/products';
 import { BLOG_ARTICLES, TESTIMONIALS } from '../data/editorial';
 import { SHOP_CONFIG, ShahAli } from '../config/shopConfig';
+import { webpImage } from '../config/images';
 import type { Product } from '../types/product';
 
 export const Home: React.FC = () => {
@@ -146,7 +147,7 @@ export const Home: React.FC = () => {
               </span>
             </div>
             <img
-              src="/images/banners/banner-mandir.webp"
+              src={webpImage('banners/banner-mandir')}
               alt="Brass diya, camphor tablets, roli bowl and marigold flowers"
               width={240}
               height={180}
@@ -176,7 +177,7 @@ export const Home: React.FC = () => {
               </span>
             </div>
             <img
-              src="/images/banners/banner-dargah.webp"
+              src={webpImage('banners/banner-dargah')}
               alt="Green velvet gold-zari chadar, wooden tasbeeh, white prayer cap and attar bottle"
               width={240}
               height={180}

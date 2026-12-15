@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ArrowRight, Sparkles } from 'lucide-react';
 import { ShahAli } from '../config/shopConfig';
+import { webpImage } from '../config/images';
 
 const SLIDES = [
   {
@@ -12,8 +13,8 @@ const SLIDES = [
       'From morning-strung marigold garlands and Bhimseni camphor to complete Navratri & Diwali pooja kits — packed fresh in Swankha, Jammu.',
     ctaPrimary: { label: 'Shop Mandir Essentials', to: '/shop?category=Mandir%20Essentials' },
     ctaSecondary: { label: 'Browse Pooja Kits', to: '/shop?category=Pooja%20Kits' },
-    desktopImage: '/images/hero/hero-mandir-desktop.webp',
-    mobileImage: '/images/hero/hero-mandir-mobile.webp',
+    desktopImage: webpImage('hero/hero-mandir-desktop'),
+    mobileImage: webpImage('hero/hero-mandir-mobile'),
     alt: 'Brass diyas, marigold garlands, incense smoke, kumkum and camphor on a pooja thali in warm saffron glow',
     accentBg: 'from-[#FAF5EC] via-[#FFF6E8]/95 to-[#FDEBD2]/80',
   },
@@ -25,8 +26,8 @@ const SLIDES = [
       'Respectful emerald-green velvet chadars, crisp jali prayer caps, 99-bead tasbeehs, loban resin & pure Rose, Oud and Mogra attars.',
     ctaPrimary: { label: 'Shop Dargah Essentials', to: '/shop?category=Dargah%20Essentials' },
     ctaSecondary: { label: 'Explore Pure Attars', to: '/shop?category=Attar%20%26%20Itr' },
-    desktopImage: '/images/hero/hero-dargah-desktop.webp',
-    mobileImage: '/images/hero/hero-dargah-mobile.webp',
+    desktopImage: webpImage('hero/hero-dargah-desktop'),
+    mobileImage: webpImage('hero/hero-dargah-mobile'),
     alt: 'Green velvet chadar with gold zari border, rose petals, wooden tasbeeh, white prayer cap and crystal attar bottles',
     accentBg: 'from-[#FAF5EC] via-[#F2F7F3]/95 to-[#E5EFE7]/85',
   },
@@ -94,6 +95,8 @@ export const Hero: React.FC = () => {
                 alt={slide.alt}
                 width={1920}
                 height={700}
+                loading="eager"
+                fetchPriority="high"
                 className="w-full h-56 sm:h-72 lg:h-[400px] object-cover object-center"
               />
             </picture>

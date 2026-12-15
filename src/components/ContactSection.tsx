@@ -46,6 +46,7 @@ export const ContactSection: React.FC = () => {
                   alt={ShahAli}
                   width={48}
                   height={48}
+                  loading="lazy"
                   className="w-12 h-12 rounded-2xl"
                 />
                 <div>

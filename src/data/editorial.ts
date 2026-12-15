@@ -1,3 +1,5 @@
+import { webpImage } from '../config/images';
+
 export interface BlogArticle {
   id: string;
   slug: string;
@@ -24,7 +26,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Festival Guide',
     readTime: '4 min read',
     date: '2026-03-01',
-    coverImage: '/images/blog/ramzan-essentials.webp',
+    coverImage: webpImage('blog/ramzan-essentials'),
     coverAlt: 'Crystal attar bottle, brass loban burner, wooden tasbeeh, white prayer cap and green prayer mat',
     excerpt: 'Prepare peacefully for Taraweeh, Jumme ki Raat, and Eid with breathable cotton topis, cushioned janamaz, alcohol-free attars, and pure loban.',
     sections: [
@@ -55,7 +57,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Festival Guide',
     readTime: '5 min read',
     date: '2026-10-15',
-    coverImage: '/images/blog/diwali-pooja-checklist.webp',
+    coverImage: webpImage('blog/diwali-pooja-checklist'),
     coverAlt: 'Brass pooja thali with glowing earthen clay diyas, marigold garlands, camphor, kumkum and chandan',
     excerpt: 'From local potter terracotta diyas and akhand jyot brass lamps to pure bhimseni camphor, kumkum, roli, and fresh genda malas — everything in one list.',
     sections: [
@@ -86,7 +88,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Attar & Fragrance',
     readTime: '4 min read',
     date: '2026-08-20',
-    coverImage: '/images/blog/how-to-choose-attar.webp',
+    coverImage: webpImage('blog/how-to-choose-attar'),
     coverAlt: 'Artisan crystal attar bottles beside fresh pink rose petals, sandalwood chips and saffron strands',
     excerpt: 'Learn how traditional hydro-distilled Kannauj attars differ from synthetic sprays, how to test skin longevity, and which note suits each season.',
     sections: [

@@ -124,6 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchChange, searchTerm = '' 
                 alt={`${ShahAli} emblem`}
                 width={40}
                 height={40}
+                loading="lazy"
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-xs transition-transform group-hover:scale-105"
               />
               <div className="flex flex-col">
@@ -187,6 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchChange, searchTerm = '' 
                             alt={item.alt}
                             width={40}
                             height={40}
+                            loading="lazy"
                             className="w-10 h-10 rounded-lg object-cover bg-[#F7F1E4] shrink-0"
                           />
                           <div className="flex-1 min-w-0">
@@ -329,6 +331,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchChange, searchTerm = '' 
                       alt={item.alt}
                       width={36}
                       height={36}
+                      loading="lazy"
                       className="w-9 h-9 rounded-md object-cover shrink-0 bg-[#F7F1E4]"
                     />
                     <span className="text-xs font-medium text-[#12372A] flex-1 truncate">
@@ -396,6 +399,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchChange, searchTerm = '' 
                       alt={cat.alt}
                       width={28}
                       height={28}
+                      loading="lazy"
                       className="w-7 h-7 rounded-full object-cover bg-[#F7F1E4] border border-[#E8E1D3] shrink-0"
                     />
                     <span>{cat.shortName}</span>
@@ -463,6 +467,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchChange, searchTerm = '' 
                           alt={cat.alt}
                           width={40}
                           height={40}
+                          loading="lazy"
                           className="w-10 h-10 rounded-full object-cover border border-[#E8E1D3]"
                         />
                         <div>
@@ -505,7 +510,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchChange, searchTerm = '' 
           <aside className="fixed top-0 left-0 bottom-0 w-[85%] max-w-xs bg-[#FAF5EC] z-10 flex flex-col shadow-2xl overflow-y-auto">
             <div className="p-4 border-b border-[#E8E1D3] flex items-center justify-between bg-[#FFFDF8]">
               <div className="flex items-center gap-2.5">
-                <img src="/favicon.svg" alt={ShahAli} width={36} height={36} className="w-9 h-9 rounded-xl" />
+                <img src="/favicon.svg" alt={ShahAli} width={36} height={36} loading="lazy" className="w-9 h-9 rounded-xl" />
                 <div>
                   <span className="font-serif font-bold text-lg text-[#12372A] block leading-none">
                     {ShahAli}
@@ -566,6 +571,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchChange, searchTerm = '' 
                           alt={cat.alt}
                           width={24}
                           height={24}
+                          loading="lazy"
                           className="w-6 h-6 rounded-full object-cover"
                         />
                         {cat.name}

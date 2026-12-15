@@ -65,6 +65,7 @@ export const WishlistDrawer: React.FC = () => {
                     alt={prod.alt}
                     width={64}
                     height={64}
+                    loading="lazy"
                     className="w-16 h-16 rounded-xl object-cover bg-[#F7F1E4]"
                   />
                 </Link>

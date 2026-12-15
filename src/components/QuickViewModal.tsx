@@ -95,6 +95,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
             alt={product.alt}
             width={500}
             height={500}
+            loading="lazy"
             className="w-full h-full object-contain rounded-2xl"
           />
           {product.badge && (

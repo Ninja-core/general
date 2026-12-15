@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { Product } from '../types/product';
 import type { CartItem, CheckoutCustomerInfo, LocalOrderRecord } from '../types/cart';
 import { SHOP_CONFIG } from '../config/shopConfig';
+import { webpImage } from '../config/images';
 
 interface CartContextType {
   cartItems: CartItem[];
@@ -41,7 +42,7 @@ const SEED_SAMPLE_ORDER: LocalOrderRecord = {
       size: '10 ml',
       quantity: 1,
       unitPrice: 199,
-      image: '/images/attar/rose-attar-10ml.png',
+      image: webpImage('attar/rose-attar-10ml'),
     },
     {
       id: 'mandir-01',
@@ -49,7 +50,7 @@ const SEED_SAMPLE_ORDER: LocalOrderRecord = {
       size: '50 g',
       quantity: 2,
       unitPrice: 59,
-      image: '/images/mandir/camphor-tablets-50g.webp',
+      image: webpImage('mandir/camphor-tablets-50g'),
     },
   ],
   subtotal: 317,
