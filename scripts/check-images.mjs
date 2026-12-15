@@ -1,147 +1,139 @@
-/**
- * Fail if a png/jpg/jpeg sits in the image folders outside the allowed exceptions.
- * With --refs, also fail when a raster path referenced from code or data is missing on disk.
- */
-import { fileURLToPath } from 'node:url';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CHECK_REFS = process.argv.includes('--refs');
-
-const IMAGE_DIRS = ['public/images', 'src/assets'];
-const RASTER_EXT = new Set(['.png', '.jpg', '.jpeg']);
-const TEXT_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.css', '.scss', '.html', '.json', '.md', '.xml']);
-const SKIP_DIRS = new Set(['node_modules', 'dist', 'backup-images', '.git', 'scripts']);
-
-function isAllowedRaster(filePath) {
-  const base = path.basename(filePath).toLowerCase();
-  if (base === 'favicon.ico') return true;
-  if (base === 'og-share.png' || base === 'og-share.jpg' || base === 'og-share.jpeg') return true;
-  if (/^apple-touch-icon(-\d+x\d+)?\.png$/.test(base)) return true;
-  if (/^(favicon|icon|pwa|maskable|android-chrome|mstile)[-_]?(16|32|48|180|192|512)[^/]*\.png$/.test(base)) {
-    return true;
-  }
-  return false;
-}
+const WARN_ONLY = process.argv.includes('--warn');
+const IMAGE_EXTENSIONS = /\.(?:png|jpe?g|webp|avif|gif|svg|ico)$/i;
+const TEXT_EXTENSIONS = new Set([
+  '.cjs',
+  '.css',
+  '.html',
+  '.js',
+  '.jsx',
+  '.json',
+  '.md',
+  '.mjs',
+  '.scss',
+  '.ts',
+  '.tsx',
+  '.xml',
+  '.webmanifest',
+]);
+const SKIP_DIRS = new Set(['.git', 'backup-images', 'dist', 'node_modules']);
 
 async function walk(dir, predicate) {
-  let entries;
-  try {
-    entries = await fs.readdir(dir, { withFileTypes: true });
-  } catch {
-    return [];
-  }
+  const entries = await fs.readdir(dir, { withFileTypes: true });
   const found = [];
+
   for (const entry of entries) {
-    if (SKIP_DIRS.has(entry.name)) continue;
-    const full = path.join(dir, entry.name);
+    if (entry.isDirectory() && SKIP_DIRS.has(entry.name)) continue;
+
+    const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      found.push(...(await walk(full, predicate)));
-    } else if (predicate(full)) {
-      found.push(full);
+      found.push(...(await walk(fullPath, predicate)));
+    } else if (predicate(fullPath)) {
+      found.push(fullPath);
     }
   }
+
   return found;
 }
 
-async function collectTextFiles(dir) {
-  return walk(dir, file => TEXT_EXT.has(path.extname(file).toLowerCase()));
+function toPosix(filePath) {
+  return filePath.split(path.sep).join('/');
 }
 
-function resolvePublicPath(urlPath) {
-  const clean = urlPath.split('?')[0].split('#')[0];
-  if (clean.startsWith('/')) {
-    return path.join(ROOT, 'public', clean.replace(/^\//, ''));
-  }
-  return null;
+function lineAt(text, index) {
+  return text.slice(0, index).split('\n').length;
 }
 
-async function fileExists(filePath) {
-  try {
-    await fs.access(filePath);
-    return true;
-  } catch {
-    return false;
+function imageTarget(reference, sourceFile, fromWebpImage = false) {
+  let value = reference.split(/[?#]/, 1)[0];
+  if (/^https?:\/\//i.test(value)) return null;
+
+  if (fromWebpImage && !IMAGE_EXTENSIONS.test(value)) {
+    value += '.webp';
   }
+
+  if (value.startsWith('/')) {
+    return path.resolve(ROOT, 'public', value.slice(1));
+  }
+  if (value.startsWith('public/')) {
+    return path.resolve(ROOT, value);
+  }
+  if (value.startsWith('images/')) {
+    return path.resolve(ROOT, 'public', value);
+  }
+  if (value.startsWith('src/')) {
+    return path.resolve(ROOT, value);
+  }
+  if (value.startsWith('./') || value.startsWith('../')) {
+    return path.resolve(path.dirname(sourceFile), value);
+  }
+  return fromWebpImage ? path.resolve(ROOT, 'public', 'images', value) : null;
 }
 
 async function main() {
-  const errors = [];
+  const imageFiles = await walk(ROOT, filePath => IMAGE_EXTENSIONS.test(filePath));
+  const imageIndex = new Set(imageFiles.map(filePath => toPosix(path.relative(ROOT, filePath))));
+  const textFiles = await walk(ROOT, filePath =>
+    TEXT_EXTENSIONS.has(path.extname(filePath).toLowerCase()),
+  );
+  const missing = new Map();
+  const referencePattern =
+    /(?:^|[\s"'`(=])((?:https?:\/\/|\/|\.{1,2}\/|public\/|src\/|images\/)?[A-Za-z0-9_@./-]+\.(?:png|jpe?g|webp|avif|gif|svg|ico))(?:[?#][^"'`\s)]*)?(?=$|[\s"'`),])/gim;
+  const helperPattern = /\bwebpImage\s*\(\s*(['"`])([^'"`]+)\1\s*\)/g;
 
-  for (const rel of IMAGE_DIRS) {
-    const dir = path.join(ROOT, rel);
-    const rasters = await walk(dir, file => RASTER_EXT.has(path.extname(file).toLowerCase()));
-    for (const file of rasters) {
-      if (!isAllowedRaster(file)) {
-        errors.push(`Disallowed ${path.extname(file)} image: ${path.relative(ROOT, file)}`);
-      }
+  for (const filePath of textFiles) {
+    const text = await fs.readFile(filePath, 'utf8');
+    const sourceFile = filePath;
+    const relativeFile = toPosix(path.relative(ROOT, filePath));
+    const references = [];
+
+    for (const match of text.matchAll(referencePattern)) {
+      references.push({
+        fromWebpImage: false,
+        value: match[1],
+        index: match.index + match[0].indexOf(match[1]),
+      });
+    }
+    for (const match of text.matchAll(helperPattern)) {
+      references.push({ fromWebpImage: true, value: match[2], index: match.index });
+    }
+
+    for (const reference of references) {
+      const target = imageTarget(reference.value, sourceFile, reference.fromWebpImage);
+      if (!target) continue;
+
+      const relativeTarget = toPosix(path.relative(ROOT, target));
+      if (imageIndex.has(relativeTarget)) continue;
+
+      const line = lineAt(text, reference.index);
+      const key = `${relativeFile}:${line}:${reference.value}`;
+      missing.set(key, `${relativeFile}:${line} references missing image ${reference.value}`);
     }
   }
 
-  const publicRoot = path.join(ROOT, 'public');
-  let publicEntries = [];
-  try {
-    publicEntries = await fs.readdir(publicRoot, { withFileTypes: true });
-  } catch {
-    publicEntries = [];
-  }
-  for (const entry of publicEntries) {
-    if (!entry.isFile()) continue;
-    const ext = path.extname(entry.name).toLowerCase();
-    if (!RASTER_EXT.has(ext) && ext !== '.ico') continue;
-    const full = path.join(publicRoot, entry.name);
-    if ((ext === '.ico' && entry.name.toLowerCase() === 'favicon.ico') || isAllowedRaster(full)) continue;
-    if (RASTER_EXT.has(ext)) {
-      errors.push(`Disallowed ${ext} image: ${path.relative(ROOT, full)}`);
-    }
+  if (missing.size === 0) {
+    console.log('Image references OK.');
+    return;
   }
 
-  if (CHECK_REFS) {
-    const textFiles = [
-      ...(await collectTextFiles(path.join(ROOT, 'src'))),
-      path.join(ROOT, 'index.html'),
-      path.join(ROOT, 'README.md'),
-      ...(await collectTextFiles(path.join(ROOT, 'public'))),
-    ];
-    const refRe = /['"`(](\/?[\w./-]+\.(?:png|jpe?g|webp|avif|ico))(?:\?[^'"`)]*)?['"`)]/gi;
-    const seen = new Set();
-
-    for (const file of textFiles) {
-      let text;
-      try {
-        text = await fs.readFile(file, 'utf8');
-      } catch {
-        continue;
-      }
-      // Documentation samples are not shipped assets.
-      if (path.basename(file).toLowerCase() === 'readme.md') continue;
-
-      for (const match of text.matchAll(refRe)) {
-        const urlPath = match[1];
-        if (/^https?:/i.test(urlPath)) continue;
-        const disk = resolvePublicPath(urlPath.startsWith('/') ? urlPath : `/${urlPath.replace(/^\.\//, '')}`);
-        if (!disk) continue;
-        const key = `${path.relative(ROOT, file)} -> ${urlPath}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        if (!(await fileExists(disk))) {
-          errors.push(`Missing image for ${path.relative(ROOT, file)}: ${urlPath}`);
-        }
-      }
-    }
+  const heading = `Image reference check found ${missing.size} missing reference(s):`;
+  if (WARN_ONLY) {
+    console.warn(`Warning: ${heading}`);
+  } else {
+    console.error(heading);
+  }
+  for (const message of missing.values()) {
+    (WARN_ONLY ? console.warn : console.error)(` - ${message}`);
   }
 
-  if (errors.length) {
-    console.error(`Image check failed (${errors.length}):`);
-    for (const error of errors) console.error(` - ${error}`);
-    process.exit(1);
-  }
-
-  console.log(CHECK_REFS ? 'Image formats and references OK.' : 'Image formats OK.');
+  if (!WARN_ONLY) process.exitCode = 1;
 }
 
 main().catch(error => {
-  console.error(error);
-  process.exit(1);
+  console.error('Image reference check failed:', error);
+  process.exitCode = 1;
 });

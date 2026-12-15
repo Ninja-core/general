@@ -50,7 +50,7 @@ const SEED_SAMPLE_ORDER: LocalOrderRecord = {
       size: '50 g',
       quantity: 2,
       unitPrice: 59,
-      image: webpImage('mandir/camphor-tablets-50g'),
+      image: webpImage('mandir/camphor-tablets-50g.png'),
     },
   ],
   subtotal: 317,
