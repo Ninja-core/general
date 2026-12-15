@@ -30,7 +30,7 @@ npm run preview
 
 ## Images
 
-Catalogue photos live in `public/images/` and are served as **WebP** only. `src/config/images.ts` exports `IMAGE_BASE_PATH` and `webpImage()`, so a new file only needs its WebP name:
+Images live in `public/images/` and keep their original formats. Always reference an image using the exact extension present on disk. `src/config/images.ts` exports `IMAGE_BASE_PATH` and `webpImage()`; the helper preserves an explicit extension and defaults to `.webp` when omitted:
 
 ```ts
 import { webpImage } from './config/images';
@@ -39,12 +39,10 @@ webpImage('attar/amber-attar-10ml');
 // → /images/attar/amber-attar-10ml.webp
 ```
 
-1. Drop a `.png`, `.jpg`, or `.jpeg` into the matching folder (`attar`, `categories`, `banners`, `hero`, `blog`, and so on). Product and category art is resized so the longest side is at most 1200px. Banners and hero frames are capped at 1920px wide. Nothing is upscaled.
-2. Run `npm run images`. That writes a sibling `.webp` (quality 82) and removes the original. PNGs that actually use transparency are encoded as lossless WebP. An existing `.webp` is left alone unless it is over 300 KB.
-3. Point product JSON or components at that name with `webpImage()` (or a `/images/.../*.webp` path in JSON).
-4. `npm run build` runs `prebuild`, which fails if a `.png`, `.jpg`, or `.jpeg` shows up in the image folders.
+1. Add the image to the matching folder (`attar`, `categories`, `banners`, `hero`, `blog`, and so on) without converting or deleting other image files.
+2. Reference its exact path and extension in product data or components. `npm run check:images` checks image references; the build prints a warning if any are missing.
 
-These files stay in their original format because browsers and crawlers still ask for them: `favicon.ico`, `apple-touch-icon.png`, the 192 and 512 PNG icons named in a web manifest, and `public/images/brand/og-share.png`. Social tags use `og-share.jpg`, which the converter writes beside that PNG. The site icon itself is `public/favicon.svg`.
+The social image is `public/images/brand/og-share.jpg`; keep its `.jpg` reference. The site icon is `public/favicon.svg`.
 
 ## How to Add a New Product
 
