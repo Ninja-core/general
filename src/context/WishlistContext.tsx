@@ -14,7 +14,7 @@ interface WishlistContextType {
 
 const WishlistContext = createContext<WishlistContextType | undefined>(undefined);
 
-const WISHLIST_STORAGE_KEY = 'joginder_karyana_wishlist_v1';
+const WISHLIST_STORAGE_KEY = 'shahali_wishlist_v1';
 
 export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
@@ -45,13 +45,9 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     });
   };
 
-  const isInWishlist = (productId: string) => {
-    return wishlistIds.includes(productId);
-  };
+  const isInWishlist = (productId: string) => wishlistIds.includes(productId);
 
-  const clearWishlist = () => {
-    setWishlistIds([]);
-  };
+  const clearWishlist = () => setWishlistIds([]);
 
   const wishlistProducts = PRODUCTS.filter(p => wishlistIds.includes(p.id));
 
@@ -64,7 +60,7 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         isInWishlist,
         clearWishlist,
         isWishlistOpen,
-        setIsWishlistOpen
+        setIsWishlistOpen,
       }}
     >
       {children}

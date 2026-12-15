@@ -1,151 +1,134 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { X, Heart, ShoppingBag, Trash2, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { X, Heart, ShoppingCart, Trash2 } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
 
 export const WishlistDrawer: React.FC = () => {
-  const { wishlistProducts, isWishlistOpen, setIsWishlistOpen, toggleWishlist, clearWishlist } = useWishlist();
+  const {
+    wishlistProducts,
+    isWishlistOpen,
+    setIsWishlistOpen,
+    toggleWishlist,
+    clearWishlist,
+  } = useWishlist();
   const { addToCart, setIsCartOpen } = useCart();
-  const navigate = useNavigate();
 
   if (!isWishlistOpen) return null;
 
-  const handleMoveToBag = (product: any) => {
-    addToCart(product, 1);
-    setIsCartOpen(true);
-  };
-
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
-      {/* Backdrop */}
+    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Wishlist">
       <div
         onClick={() => setIsWishlistOpen(false)}
-        className="absolute inset-0 bg-[#12372A]/40 backdrop-blur-xs transition-opacity animate-in fade-in duration-300"
+        className="fixed inset-0 bg-[#12372A]/60 backdrop-blur-xs"
       />
-
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#FAF5EC] shadow-2xl flex flex-col justify-between border-l border-[#E3D8C4] animate-in slide-in-from-right duration-300">
-          
-          {/* Header */}
-          <div className="px-5 sm:px-6 py-5 border-b border-[#E8DEC9] bg-[#FAF5EC] flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
-                <Heart className="w-4 h-4 fill-red-600" />
-              </div>
-              <div>
-                <h3 className="font-serif text-lg font-bold text-[#12372A] leading-tight">
-                  Your Saved Items
-                </h3>
-                <span className="text-xs text-[#26352D]/60 font-medium">
-                  {wishlistProducts.length} {wishlistProducts.length === 1 ? 'item' : 'items'}
-                </span>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setIsWishlistOpen(false)}
-              className="p-2 text-[#26352D]/70 hover:text-[#12372A] hover:bg-[#EFE7D8] rounded-full transition cursor-pointer"
-              aria-label="Close wishlist"
-            >
-              <X className="w-5 h-5" />
-            </button>
+      <aside className="fixed inset-x-0 bottom-0 max-h-[85vh] md:max-h-full md:inset-y-0 md:left-auto md:right-0 md:w-full md:max-w-md bg-[#FAF5EC] rounded-t-3xl md:rounded-none shadow-2xl flex flex-col border-t md:border-l border-[#E3D8C4] z-10">
+        <div className="px-5 py-4 border-b border-[#E8E1D3] flex items-center justify-between bg-[#FFFDF8] rounded-t-3xl md:rounded-none">
+          <div className="flex items-center gap-2.5">
+            <Heart className="w-5 h-5 text-[#DC2626] fill-[#DC2626]" />
+            <h2 className="font-serif text-lg font-bold text-[#12372A]">
+              Saved Wishlist ({wishlistProducts.length})
+            </h2>
           </div>
+          <button
+            type="button"
+            onClick={() => setIsWishlistOpen(false)}
+            aria-label="Close wishlist"
+            className="min-w-[44px] min-h-[44px] rounded-full hover:bg-[#F4EDE0] flex items-center justify-center cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
-          {/* Wishlist Items */}
-          <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4">
-            {wishlistProducts.length === 0 ? (
-              <div className="text-center py-16 px-4">
-                <div className="w-16 h-16 rounded-full bg-[#EFE7D8] text-red-400 flex items-center justify-center mx-auto mb-4">
-                  <Heart className="w-8 h-8 opacity-60" />
-                </div>
-                <h4 className="font-serif text-xl font-medium text-[#12372A] mb-2">
-                  No saved items yet
-                </h4>
-                <p className="text-xs sm:text-sm text-[#26352D]/70 mb-6 max-w-xs mx-auto">
-                  Click the heart icon on any pantry item to keep it in your personal favourites list.
-                </p>
-                <button
-                  onClick={() => {
-                    setIsWishlistOpen(false);
-                    navigate('/shop');
-                  }}
-                  className="bg-[#12372A] text-[#FAF5EC] px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:bg-[#1a4a39] transition cursor-pointer"
-                >
-                  Browse Store
-                </button>
-              </div>
-            ) : (
-              wishlistProducts.map(product => (
-                <div
-                  key={product.id}
-                  className="bg-[#FFFDF8] rounded-2xl p-3 sm:p-3.5 border border-[#E8E1D3] flex gap-3 shadow-2xs items-center"
+        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+          {wishlistProducts.length === 0 ? (
+            <div className="py-12 text-center">
+              <Heart className="w-10 h-10 text-[#12372A]/30 mx-auto mb-3" />
+              <p className="text-sm font-semibold text-[#12372A] mb-1">No saved items yet</p>
+              <p className="text-xs text-[#26352D]/65">
+                Tap the heart icon on any attar, chadar, or pooja item to save it here.
+              </p>
+            </div>
+          ) : (
+            wishlistProducts.map(prod => (
+              <div
+                key={prod.id}
+                className="bg-[#FFFDF8] p-3 rounded-2xl border border-[#E8E1D3] flex items-center gap-3"
+              >
+                <Link
+                  to={`/product/${prod.slug}`}
+                  onClick={() => setIsWishlistOpen(false)}
+                  className="shrink-0"
                 >
                   <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-16 h-16 rounded-xl object-cover shrink-0 bg-[#F4EDE0]"
+                    src={prod.image}
+                    alt={prod.alt}
+                    width={64}
+                    height={64}
+                    className="w-16 h-16 rounded-xl object-cover bg-[#F7F1E4]"
                   />
-
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-serif text-sm font-semibold text-[#12372A] truncate">
-                      {product.name}
-                    </h4>
-                    <span className="text-[11px] text-[#26352D]/60 block">
-                      {product.brand} · {product.quantity}
-                    </span>
-                    <span className="font-serif font-bold text-sm text-[#12372A] block mt-1">
-                      ₹{product.price}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col gap-2 shrink-0">
-                    <button
-                      onClick={() => handleMoveToBag(product)}
-                      className="bg-[#12372A] hover:bg-[#1a4a39] text-[#FAF5EC] p-2 rounded-xl text-xs font-medium flex items-center justify-center shadow-xs cursor-pointer"
-                      title="Add to Bag"
-                    >
-                      <ShoppingBag className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => toggleWishlist(product)}
-                      className="text-[#26352D]/40 hover:text-red-500 p-1 flex items-center justify-center transition cursor-pointer"
-                      title="Remove from saved"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                </Link>
+                <div className="flex-1 min-w-0">
+                  <Link
+                    to={`/product/${prod.slug}`}
+                    onClick={() => setIsWishlistOpen(false)}
+                    className="text-xs font-semibold text-[#12372A] line-clamp-2 hover:text-[#E87722]"
+                  >
+                    {prod.name}
+                  </Link>
+                  <div className="flex items-baseline gap-2 mt-1">
+                    <span className="text-sm font-bold text-[#12372A]">₹{prod.price}</span>
+                    {prod.mrp > prod.price && (
+                      <span className="text-xs text-[#26352D]/50 line-through">₹{prod.mrp}</span>
+                    )}
                   </div>
                 </div>
-              ))
-            )}
-          </div>
-
-          {/* Bottom Clear / Close */}
-          {wishlistProducts.length > 0 && (
-            <div className="p-4 bg-[#FFFDF8] border-t border-[#E8DEC9] flex items-center justify-between">
-              <button
-                onClick={clearWishlist}
-                className="text-xs text-[#26352D]/50 hover:text-red-500 underline transition cursor-pointer"
-              >
-                Clear all saved
-              </button>
-              <button
-                onClick={() => {
-                  wishlistProducts.forEach(p => addToCart(p, 1));
-                  setIsWishlistOpen(false);
-                  setIsCartOpen(true);
-                }}
-                className="bg-[#12372A] text-[#FAF5EC] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#1a4a39] transition cursor-pointer flex items-center gap-1.5"
-              >
-                <span>Add all to Bag</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addToCart(prod, 1);
+                      setIsWishlistOpen(false);
+                      setIsCartOpen(true);
+                    }}
+                    aria-label={`Add ${prod.name} to cart`}
+                    className="min-w-[40px] min-h-[40px] rounded-xl bg-[#E87722] text-white flex items-center justify-center cursor-pointer"
+                  >
+                    <ShoppingCart className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(prod)}
+                    aria-label={`Remove ${prod.name}`}
+                    className="min-w-[40px] min-h-[40px] rounded-xl border border-[#E8E1D3] text-[#26352D]/60 hover:text-[#DC2626] flex items-center justify-center cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))
           )}
-
         </div>
-      </div>
+
+        {wishlistProducts.length > 0 && (
+          <div className="p-4 border-t border-[#E8E1D3] bg-[#FFFDF8] flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={clearWishlist}
+              className="text-xs font-semibold text-[#26352D]/70 hover:text-[#DC2626] cursor-pointer"
+            >
+              Clear Wishlist
+            </button>
+            <Link
+              to="/wishlist"
+              onClick={() => setIsWishlistOpen(false)}
+              className="min-h-[44px] px-5 rounded-xl bg-[#12372A] text-white text-xs font-semibold flex items-center"
+            >
+              Open Full Wishlist Page
+            </Link>
+          </div>
+        )}
+      </aside>
     </div>
   );
 };
-

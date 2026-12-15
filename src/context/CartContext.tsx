@@ -1,13 +1,13 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { Product } from '../types/product';
-import type { CartItem, CheckoutCustomerInfo } from '../types/cart';
+import type { CartItem, CheckoutCustomerInfo, LocalOrderRecord } from '../types/cart';
 import { SHOP_CONFIG } from '../config/shopConfig';
 
 interface CartContextType {
   cartItems: CartItem[];
-  addToCart: (product: Product, quantity?: number) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  addToCart: (product: Product, quantity?: number, selectedSize?: string) => void;
+  removeFromCart: (productId: string, selectedSize?: string) => void;
+  updateQuantity: (productId: string, quantity: number, selectedSize?: string) => void;
   clearCart: () => void;
   cartCount: number;
   cartSubtotal: number;
@@ -16,12 +16,57 @@ interface CartContextType {
   orderTotal: number;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
-  generateWhatsAppOrderUrl: (customerInfo: CheckoutCustomerInfo) => string;
+  generateWhatsAppOrderUrl: (customerInfo: CheckoutCustomerInfo, orderId?: string) => string;
+  recentOrders: LocalOrderRecord[];
+  saveOrderRecord: (customerInfo: CheckoutCustomerInfo) => LocalOrderRecord;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const CART_STORAGE_KEY = 'joginder_karyana_cart_v1';
+const CART_STORAGE_KEY = 'shahali_cart_v1';
+const ORDERS_STORAGE_KEY = 'shahali_orders_v1';
+
+const SEED_SAMPLE_ORDER: LocalOrderRecord = {
+  orderId: 'SA-104821',
+  createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
+  customerName: 'Demo Customer (Jammu)',
+  phone: '9419188320',
+  address: 'Gandhi Nagar, Jammu',
+  pincode: '180004',
+  paymentMethod: 'cod',
+  items: [
+    {
+      id: 'attar-01',
+      name: 'Pure Rose Attar – Alcohol-Free (10 ml)',
+      size: '10 ml',
+      quantity: 1,
+      unitPrice: 199,
+      image: '/images/attar/rose-attar-10ml.png',
+    },
+    {
+      id: 'mandir-01',
+      name: 'Pure Bhimseni Camphor Tablets (50 g)',
+      size: '50 g',
+      quantity: 2,
+      unitPrice: 59,
+      image: '/images/mandir/camphor-tablets-50g.webp',
+    },
+  ],
+  subtotal: 317,
+  deliveryFee: 40,
+  total: 357,
+  status: 'Out for Delivery',
+};
+
+function resolveVariantPricing(product: Product, sizeLabel?: string) {
+  const chosenSize = sizeLabel || product.sizes[0] || 'Standard';
+  const variant = product.variants?.find(v => v.label === chosenSize);
+  return {
+    selectedSize: chosenSize,
+    unitPrice: variant ? variant.price : product.price,
+    unitMrp: variant ? variant.mrp : product.mrp,
+  };
+}
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
@@ -30,6 +75,19 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
+    }
+  });
+
+  const [recentOrders, setRecentOrders] = useState<LocalOrderRecord[]>(() => {
+    try {
+      const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [SEED_SAMPLE_ORDER];
+      }
+      return [SEED_SAMPLE_ORDER];
+    } catch {
+      return [SEED_SAMPLE_ORDER];
     }
   });
 
@@ -43,33 +101,53 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [cartItems]);
 
-  const addToCart = (product: Product, quantity: number = 1) => {
+  useEffect(() => {
+    try {
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(recentOrders));
+    } catch (e) {
+      console.error('Failed to save orders to localStorage', e);
+    }
+  }, [recentOrders]);
+
+  const addToCart = (product: Product, quantity: number = 1, selectedSize?: string) => {
+    const { selectedSize: size, unitPrice, unitMrp } = resolveVariantPricing(product, selectedSize);
     setCartItems(prev => {
-      const existing = prev.find(item => item.product.id === product.id);
+      const existing = prev.find(
+        item => item.product.id === product.id && item.selectedSize === size
+      );
       if (existing) {
         return prev.map(item =>
-          item.product.id === product.id
+          item.product.id === product.id && item.selectedSize === size
             ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       }
-      return [...prev, { product, quantity }];
+      return [...prev, { product, selectedSize: size, unitPrice, unitMrp, quantity }];
     });
   };
 
-  const removeFromCart = (productId: string) => {
-    setCartItems(prev => prev.filter(item => item.product.id !== productId));
+  const removeFromCart = (productId: string, selectedSize?: string) => {
+    setCartItems(prev =>
+      prev.filter(item =>
+        selectedSize
+          ? !(item.product.id === productId && item.selectedSize === selectedSize)
+          : item.product.id !== productId
+      )
+    );
   };
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = (productId: string, quantity: number, selectedSize?: string) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(productId, selectedSize);
       return;
     }
     setCartItems(prev =>
-      prev.map(item =>
-        item.product.id === productId ? { ...item, quantity } : item
-      )
+      prev.map(item => {
+        const match = selectedSize
+          ? item.product.id === productId && item.selectedSize === selectedSize
+          : item.product.id === productId;
+        return match ? { ...item, quantity } : item;
+      })
     );
   };
 
@@ -80,13 +158,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   const cartSubtotal = cartItems.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
+    (sum, item) => sum + item.unitPrice * item.quantity,
     0
   );
 
   const cartSavings = cartItems.reduce((sum, item) => {
-    const orig = item.product.originalPrice || item.product.price;
-    return sum + (orig - item.product.price) * item.quantity;
+    const orig = item.unitMrp || item.unitPrice;
+    return sum + Math.max(0, orig - item.unitPrice) * item.quantity;
   }, 0);
 
   const deliveryFee =
@@ -96,45 +174,81 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const orderTotal = cartSubtotal + deliveryFee;
 
-  const generateWhatsAppOrderUrl = (customerInfo: CheckoutCustomerInfo) => {
+  const saveOrderRecord = (customerInfo: CheckoutCustomerInfo): LocalOrderRecord => {
+    const orderId = `SA-${Math.floor(100000 + Math.random() * 900000)}`;
+    const record: LocalOrderRecord = {
+      orderId,
+      createdAt: new Date().toISOString(),
+      customerName: customerInfo.fullName,
+      phone: customerInfo.phone,
+      address: customerInfo.address,
+      pincode: customerInfo.pincode,
+      paymentMethod: customerInfo.paymentMethod,
+      items: cartItems.map(item => ({
+        id: item.product.id,
+        name: item.product.name,
+        size: item.selectedSize,
+        quantity: item.quantity,
+        unitPrice: item.unitPrice,
+        image: item.product.image,
+      })),
+      subtotal: cartSubtotal,
+      deliveryFee,
+      total: orderTotal,
+      status: 'Placed',
+    };
+    setRecentOrders(prev => [record, ...prev.slice(0, 19)]);
+    return record;
+  };
+
+  const generateWhatsAppOrderUrl = (customerInfo: CheckoutCustomerInfo, orderId?: string) => {
+    const paymentLabels: Record<CheckoutCustomerInfo['paymentMethod'], string> = {
+      cod: 'Cash on Delivery (COD)',
+      upi: `UPI (${SHOP_CONFIG.upiId})`,
+      whatsapp: 'Confirm & Pay on WhatsApp',
+    };
+
     const lines: string[] = [];
-    lines.push(`🌿 *NEW GROCERY ORDER — ${SHOP_CONFIG.name.toUpperCase()}*`);
-    lines.push(`📍 *Location:* ${SHOP_CONFIG.address}`);
+    lines.push(`✨ *NEW ORDER — ${SHOP_CONFIG.name.toUpperCase()}*`);
+    if (orderId) {
+      lines.push(`🧾 *Order ID:* ${orderId}`);
+    }
+    lines.push(`📍 *Store:* ${SHOP_CONFIG.address}, Jammu`);
     lines.push(`----------------------------------------`);
-    lines.push(`👤 *Customer Name:* ${customerInfo.fullName}`);
-    lines.push(`📞 *Phone Number:* ${customerInfo.phone}`);
-    lines.push(`🏠 *Delivery Address:* ${customerInfo.address}`);
+    lines.push(`👤 *Name:* ${customerInfo.fullName}`);
+    lines.push(`📞 *Phone:* ${customerInfo.phone}`);
+    lines.push(`🏠 *Address:* ${customerInfo.address}`);
+    lines.push(`📮 *Pincode:* ${customerInfo.pincode}`);
     if (customerInfo.landmark) {
       lines.push(`🚩 *Landmark:* ${customerInfo.landmark}`);
     }
     if (customerInfo.notes) {
-      lines.push(`📝 *Special Note:* ${customerInfo.notes}`);
+      lines.push(`📝 *Note:* ${customerInfo.notes}`);
     }
-    lines.push(`💳 *Payment Mode:* ${customerInfo.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'UPI on Delivery'}`);
+    lines.push(`💳 *Payment:* ${paymentLabels[customerInfo.paymentMethod]}`);
     lines.push(`----------------------------------------`);
     lines.push(`📦 *ORDERED ITEMS:*`);
 
     cartItems.forEach((item, index) => {
-      const itemTotal = item.product.price * item.quantity;
-      lines.push(
-        `${index + 1}. *${item.product.name}* (${item.product.brand} · ${item.product.quantity})`
-      );
-      lines.push(`    Qty: ${item.quantity} × ₹${item.product.price} = ₹${itemTotal}`);
+      const itemTotal = item.unitPrice * item.quantity;
+      lines.push(`${index + 1}. *${item.product.name}* (${item.selectedSize})`);
+      lines.push(`   Qty: ${item.quantity} × ₹${item.unitPrice} = ₹${itemTotal}`);
     });
 
     lines.push(`----------------------------------------`);
     lines.push(`Subtotal: ₹${cartSubtotal}`);
-    lines.push(`Delivery Fee: ${deliveryFee === 0 ? 'FREE (Swankha Local Delivery)' : `₹${deliveryFee}`}`);
+    lines.push(
+      `Delivery: ${deliveryFee === 0 ? 'FREE (Above ₹499)' : `₹${deliveryFee}`}`
+    );
     if (cartSavings > 0) {
-      lines.push(`Total Savings: ₹${cartSavings}`);
+      lines.push(`MRP Savings: ₹${cartSavings}`);
     }
     lines.push(`*GRAND TOTAL: ₹${orderTotal}*`);
     lines.push(`----------------------------------------`);
-    lines.push(`Please confirm availability and dispatch time. Thank you! 🙏`);
+    lines.push(`Please confirm dispatch from ${SHOP_CONFIG.name}, Swankha. Thank you!`);
 
-    const fullMessage = lines.join('\n');
     return `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-      fullMessage
+      lines.join('\n')
     )}`;
   };
 
@@ -153,7 +267,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         orderTotal,
         isCartOpen,
         setIsCartOpen,
-        generateWhatsAppOrderUrl
+        generateWhatsAppOrderUrl,
+        recentOrders,
+        saveOrderRecord,
       }}
     >
       {children}

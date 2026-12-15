@@ -1,41 +1,73 @@
-export type ProductCategory = 
-  | 'Rice & Grains'
-  | 'Pulses & Dals'
-  | 'Atta & Flour'
-  | 'Spices & Masalas'
-  | 'Cooking Oils'
-  | 'Tea & Coffee'
-  | 'Snacks & Biscuits'
-  | 'Household Essentials'
-  | 'Personal Care'
-  | 'Dairy Products'
-  | 'Beverages';
+export type PrimaryCategory =
+  | 'Attar & Itr'
+  | 'Dhoop & Agarbatti'
+  | 'Flowers & Malas'
+  | 'Dargah Essentials'
+  | 'Mandir Essentials';
 
-export interface Product {
-  id: string;
-  name: string;
-  brand: string;
-  quantity: string;
-  category: ProductCategory;
+export type NavCategory =
+  | 'All'
+  | 'Shop Special'
+  | PrimaryCategory
+  | 'Pooja Kits'
+  | 'Festival Specials'
+  | 'Gift Sets';
+
+export type FaithTradition = 'Mandir' | 'Dargah' | 'Both';
+
+export interface ProductVariant {
+  label: string;
   price: number;
-  originalPrice?: number;
-  discountBadge?: string; // e.g. "Bestseller", "8% off", "Deal"
-  image: string;
+  mrp: number;
+}
+
+export interface ProductReview {
+  id: string;
+  author: string;
+  location: string;
   rating: number;
-  reviewsCount: number;
-  inStock: boolean;
+  date: string;
+  comment: string;
+}
+
+export interface RawProduct {
+  id: string;
+  slug: string;
+  name: string;
+  category: PrimaryCategory;
+  subCategory: string;
+  faith: FaithTradition;
+  price: number;
+  mrp: number;
+  rating: number;
+  reviewCount: number;
+  badge?: 'New' | 'Best Seller' | 'Combo';
+  sizes: string[];
+  variants?: ProductVariant[];
+  shortDescription: string;
   description: string;
-  origin?: string;
-  shelfLife?: string;
-  isPopular?: boolean;
+  image: string;
+  alt: string;
+  stock: number;
+  tags: string[];
+  codAvailable?: boolean;
+  isSpecial?: boolean;
+  isPoojaKit?: boolean;
+  isFestivalSpecial?: boolean;
+  isGiftSet?: boolean;
+}
+
+export interface Product extends RawProduct {
+  discountPercent: number;
 }
 
 export interface CategoryInfo {
   id: string;
-  name: ProductCategory;
+  slug: string;
+  name: Exclude<NavCategory, 'All'>;
   shortName: string;
-  tagline: string;
+  description: string;
   image: string;
-  itemCount: number;
+  alt: string;
+  subCategories: string[];
 }
-

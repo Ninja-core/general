@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#12372A"/>
-  <text x="32" y="44" font-family="'Playfair Display', Georgia, serif" font-size="38" font-weight="700" fill="#FAF5EC" text-anchor="middle">J</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#12372A"/>
+  <path d="M12 46 C12 24, 32 10, 32 10 C32 10, 52 24, 52 46" stroke="#E8A044" stroke-width="2.5" fill="none"/>
+  <path d="M32 18 C36 24, 38 28, 32 34 C26 28, 28 24, 32 18 Z" fill="#E87722"/>
+  <path d="M32 23 C34 26, 34.5 29, 32 32 C29.5 29, 30 26, 32 23 Z" fill="#FAF5EC"/>
+  <path d="M18 39 C22 39, 42 39, 46 39 C44 45, 39 48, 32 48 C25 48, 20 45, 18 39 Z" fill="#FAF5EC"/>
+  <circle cx="32" cy="53" r="2.2" fill="#E8A044"/>
 </svg>
