@@ -13,7 +13,7 @@ import { SeoHead } from '../components/SeoHead';
 import { PRODUCTS } from '../data/products';
 import { CATEGORIES } from '../data/categories';
 import { SHOP_CONFIG, ShahAli } from '../config/shopConfig';
-import { webpImage } from '../config/images';
+import { handleImageError } from '../config/images';
 import type { Product, FaithTradition } from '../types/product';
 
 export const Shop: React.FC = () => {
@@ -193,11 +193,12 @@ export const Shop: React.FC = () => {
           {/* Icon + Category Title + Count */}
           <div className="flex items-start sm:items-center gap-4">
             <img
-              src={activeCategoryMeta?.image || webpImage('categories/shop-special')}
-              alt={activeCategoryMeta?.alt || `${ShahAli} religious essentials`}
+              src={activeCategoryMeta?.image || CATEGORIES[0].image}
+              alt={activeCategoryMeta?.alt || 'Shop Special collection'}
               width={64}
               height={64}
               loading="lazy"
+              onError={handleImageError}
               className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-[#E8E1D3] bg-[#F7F1E4] shrink-0"
             />
             <div className="min-w-0">

@@ -21,7 +21,7 @@ import { CATEGORIES, FESTIVAL_PILLS } from '../data/categories';
 import { PRODUCTS } from '../data/products';
 import { BLOG_ARTICLES, TESTIMONIALS } from '../data/editorial';
 import { SHOP_CONFIG, ShahAli } from '../config/shopConfig';
-import { webpImage } from '../config/images';
+import { handleImageError, webpImage } from '../config/images';
 import type { Product } from '../types/product';
 
 export const Home: React.FC = () => {
@@ -112,6 +112,7 @@ export const Home: React.FC = () => {
                   width={256}
                   height={256}
                   loading="lazy"
+                  onError={handleImageError}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
@@ -152,6 +153,7 @@ export const Home: React.FC = () => {
               width={240}
               height={180}
               loading="lazy"
+              onError={handleImageError}
               className="w-28 h-28 sm:w-44 sm:h-36 object-cover rounded-2xl border border-white shadow-sm shrink-0"
             />
           </Link>
@@ -182,6 +184,7 @@ export const Home: React.FC = () => {
               width={240}
               height={180}
               loading="lazy"
+              onError={handleImageError}
               className="w-28 h-28 sm:w-44 sm:h-36 object-cover rounded-2xl border border-white shadow-sm shrink-0"
             />
           </Link>
@@ -447,6 +450,7 @@ export const Home: React.FC = () => {
                 width={600}
                 height={315}
                 loading="lazy"
+                onError={handleImageError}
                 className="w-full aspect-[1200/630] object-cover bg-[#F7F1E4] group-hover:scale-103 transition-transform duration-300"
               />
               <div className="p-5 flex-1 flex flex-col justify-between">

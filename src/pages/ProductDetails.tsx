@@ -21,6 +21,7 @@ import { SeoHead } from '../components/SeoHead';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { SHOP_CONFIG, ShahAli } from '../config/shopConfig';
+import { handleImageError } from '../config/images';
 import type { Product, ProductReview } from '../types/product';
 
 export const ProductDetails: React.FC = () => {
@@ -207,6 +208,7 @@ export const ProductDetails: React.FC = () => {
                 width={800}
                 height={800}
                 loading="lazy"
+                onError={handleImageError}
                 className="w-full h-full object-cover"
               />
               {product.badge && (

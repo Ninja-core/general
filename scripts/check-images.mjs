@@ -12,7 +12,6 @@ const TEXT_EXTENSIONS = new Set([
   '.js',
   '.jsx',
   '.json',
-  '.md',
   '.mjs',
   '.scss',
   '.ts',

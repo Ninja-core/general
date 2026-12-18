@@ -1,4 +1,4 @@
-export const ShahAli = 'ShahAli';
+export const ShahAli = 'Raja kaliveer Enterprises';
 
 export const SHOP_CONFIG = {
   name: ShahAli,
@@ -43,7 +43,7 @@ export const SHOP_CONFIG = {
   seo: {
     defaultTitle: `${ShahAli} | Mandir & Dargah Religious Essentials in Jammu`,
     defaultDescription: `${ShahAli} in Swankha, Jammu — Pure alcohol-free Kannauj attar, dhoop, agarbatti, dargah chadar, tasbeeh, prayer caps, pooja samagri & festival kits with same-day Jammu delivery.`,
-    keywords: 'attar shop in Jammu, dargah chadar Jammu, pooja samagri Jammu, ShahAli Jammu, Mandir essentials Jammu, Dargah essentials Jammu, Vaishno Devi pooja kit',
+    keywords: 'attar shop in Jammu, dargah chadar Jammu, pooja samagri Jammu, Raja kaliveer Enterprises Jammu, Mandir essentials Jammu, Dargah essentials Jammu, Vaishno Devi pooja kit',
     siteUrl: 'https://shahali-jammu.in',
   },
   features: [

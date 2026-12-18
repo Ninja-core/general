@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, MessageCircle, Clock, Send, ExternalLink } from 'lucide-react';
 import { SHOP_CONFIG, ShahAli } from '../config/shopConfig';
+import { handleImageError } from '../config/images';
 
 export const ContactSection: React.FC = () => {
   const [inquiryName, setInquiryName] = useState('');
@@ -47,6 +48,7 @@ export const ContactSection: React.FC = () => {
                   width={48}
                   height={48}
                   loading="lazy"
+                  onError={handleImageError}
                   className="w-12 h-12 rounded-2xl"
                 />
                 <div>

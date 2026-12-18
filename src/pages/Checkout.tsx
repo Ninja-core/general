@@ -15,6 +15,7 @@ import { useCart } from '../context/CartContext';
 import { SHOP_CONFIG, ShahAli } from '../config/shopConfig';
 import { SeoHead } from '../components/SeoHead';
 import type { CheckoutCustomerInfo } from '../types/cart';
+import { handleImageError } from '../config/images';
 
 export const Checkout: React.FC = () => {
   const {
@@ -342,6 +343,7 @@ export const Checkout: React.FC = () => {
                   width={56}
                   height={56}
                   loading="lazy"
+                  onError={handleImageError}
                   className="w-14 h-14 rounded-xl object-cover bg-[#F7F1E4] shrink-0"
                 />
                 <div className="flex-1 min-w-0">
