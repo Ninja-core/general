@@ -10,7 +10,6 @@ import { WishlistDrawer } from './components/WishlistDrawer';
 import { MobileNavigation } from './components/MobileNavigation';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Home } from './pages/Home';
-
 const Shop = lazy(() => import('./pages/Shop').then(m => ({ default: m.Shop })));
 const ProductDetails = lazy(() =>
   import('./pages/ProductDetails').then(m => ({ default: m.ProductDetails }))

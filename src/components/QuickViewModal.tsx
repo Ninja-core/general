@@ -15,6 +15,7 @@ import type { Product } from '../types/product';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { SHOP_CONFIG, ShahAli } from '../config/shopConfig';
+import { handleImageError } from '../config/images';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -96,6 +97,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
             width={500}
             height={500}
             loading="lazy"
+            onError={handleImageError}
             className="w-full h-full object-contain rounded-2xl"
           />
           {product.badge && (

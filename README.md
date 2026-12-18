@@ -1,6 +1,6 @@
-# ShahAli — Mandir & Dargah Religious Essentials (Jammu)
+# Raja kaliveer Enterprises — Mandir & Dargah Religious Essentials (Jammu)
 
-Inclusive e-commerce catalogue storefront for **ShahAli**, located at **Add. Swankha, Near Kabir Mandir, Swankha, Jammu & Kashmir** (`+91 94191 88320`). Built with **React 19**, **TypeScript**, **Vite 8**, **Tailwind CSS v4**, and **React Router v7**.
+Inclusive e-commerce catalogue storefront for **Raja kaliveer Enterprises**, located at **Add. Swankha, Near Kabir Mandir, Swankha, Jammu & Kashmir** (`+91 94191 88320`). Built with **React 19**, **TypeScript**, **Vite 8**, **Tailwind CSS v4**, and **React Router v7**.
 
 ## Quick Start
 
@@ -22,7 +22,7 @@ npm run preview
 ```
 
 ## Key Features
-- **Single Brand Constant:** Shop name is centralized in `export const ShahAli = 'ShahAli'` inside `src/config/shopConfig.ts`.
+- **Single Brand Constant:** Shop name is centralized in `export const ShahAli = 'Raja kaliveer Enterprises'` inside `src/config/shopConfig.ts`.
 - **Mandir & Dargah Equal Showcase:** Dedicated Shop-by-Faith split banners, curated collections, and separate packing assurances.
 - **BrajMart-Inspired Catalogue UX:** Dismissible announcement bar, sticky search header with live autocomplete, horizontally scrollable category strip with `All` mega-menu, 5/4/3/2 responsive product grids, bottom-sheet mobile filters, slide-up cart drawer, and full-screen quick view.
 - **Local Persistence & WhatsApp Checkout:** Cart, wishlist, and order records persist in `localStorage`. Supports COD, UPI, direct WhatsApp order formatting, and local Order ID + phone tracking (`/track-order`).

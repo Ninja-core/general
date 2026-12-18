@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Phone, MessageCircle, Clock, ShieldCheck } from 'lucide-react';
 import { SHOP_CONFIG, ShahAli } from '../config/shopConfig';
 import { CATEGORIES } from '../data/categories';
+import { handleImageError } from '../config/images';
 
 const CURRENT_YEAR = 2026;
 
@@ -20,6 +21,7 @@ export const Footer: React.FC = () => {
                 width={44}
                 height={44}
                 loading="lazy"
+                onError={handleImageError}
                 className="w-11 h-11 rounded-xl border border-white/15"
               />
               <div>

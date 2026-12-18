@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ArrowRight, Sparkles } from 'lucide-react';
 import { ShahAli } from '../config/shopConfig';
-import { webpImage } from '../config/images';
+import { handleImageError, webpImage } from '../config/images';
 
 const SLIDES = [
   {
@@ -97,6 +97,7 @@ export const Hero: React.FC = () => {
                 height={700}
                 loading="eager"
                 fetchPriority="high"
+                onError={handleImageError}
                 className="w-full h-56 sm:h-72 lg:h-[400px] object-cover object-center"
               />
             </picture>

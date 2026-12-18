@@ -5,6 +5,7 @@ import type { Product } from '../types/product';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { ShahAli } from '../config/shopConfig';
+import { handleImageError } from '../config/images';
 
 interface ProductCardProps {
   product: Product;
@@ -68,6 +69,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
           width={400}
           height={400}
           loading="lazy"
+          onError={handleImageError}
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
         />
 

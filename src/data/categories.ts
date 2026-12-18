@@ -1,5 +1,5 @@
 import type { CategoryInfo } from '../types/product';
-import { webpImage } from '../config/images';
+import { getCategoryImage } from '../config/images';
 
 export const CATEGORIES: CategoryInfo[] = [
   {
@@ -8,8 +8,8 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Shop Special',
     shortName: 'Shop Special',
     description: 'Handpicked Mandir & Dargah favourites trusted by families across Swankha and Jammu.',
-    image: webpImage('categories/shop-special'),
-    alt: 'Curated devotional hamper with brass diya, attar bottle, marigold flowers, and tasbeeh',
+    image: getCategoryImage('shop-special'),
+    alt: 'Shop Special collection',
     subCategories: ['All Specials', 'Mandir Picks', 'Dargah Picks', 'Best Sellers'],
   },
   {
@@ -18,8 +18,8 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Attar & Itr',
     shortName: 'Attar & Itr',
     description: '100% alcohol-free Kannauj-style attars — Rose, Mogra, Oud, Chandan & Kesar.',
-    image: webpImage('categories/attar-itr'),
-    alt: 'Ornate crystal attar perfume bottles with golden caps and rose petals',
+    image: getCategoryImage('attar-itr'),
+    alt: 'Attar & Itr collection',
     subCategories: ['Rose', 'Mogra', 'Oud', 'Chandan', 'Kesar'],
   },
   {
@@ -28,8 +28,8 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Dhoop & Agarbatti',
     shortName: 'Dhoop & Agarbatti',
     description: 'Low-smoke sandalwood agarbatti, bamboo-free dhoop sticks, wet dhoop, loban & guggal.',
-    image: webpImage('categories/dhoop-agarbatti'),
-    alt: 'Sandalwood incense sticks, herbal dhoop cones and small brass incense holder',
+    image: getCategoryImage('dhoop-agarbatti'),
+    alt: 'Dhoop & Agarbatti collection',
     subCategories: ['Agarbatti', 'Dhoop Sticks/Cones', 'Wet Dhoop', 'Loban', 'Guggal'],
   },
   {
@@ -38,8 +38,8 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Flowers & Malas',
     shortName: 'Flowers & Malas',
     description: 'Morning-fresh marigold garlands, fragrant rose petals, and reusable decorative malas.',
-    image: webpImage('categories/flowers-malas'),
-    alt: 'Fresh orange marigold garland and deep red rose petals on warm cream surface',
+    image: getCategoryImage('flowers-malas'),
+    alt: 'Flowers & Malas collection',
     subCategories: ['Fresh Flowers', 'Artificial Mala', 'Garlands', 'Rose Petals'],
   },
   {
@@ -48,8 +48,8 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Dargah Essentials',
     shortName: 'Dargah Essentials',
     description: 'Respectful green velvet zari chadars, 99-bead tasbeehs, prayer caps, janamaz & fragrance kits.',
-    image: webpImage('categories/dargah-essentials'),
-    alt: 'Folded green velvet gold-zari chadar, wooden tasbeeh beads and white prayer cap',
+    image: getCategoryImage('dargah-essentials'),
+    alt: 'Dargah Essentials collection',
     subCategories: ['Chadar', 'Tasbeeh', 'Prayer Caps', 'Janamaz', 'Fragrance'],
   },
   {
@@ -58,8 +58,8 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Mandir Essentials',
     shortName: 'Mandir Essentials',
     description: 'Pure bhimseni camphor, terracotta & brass diyas, cotton wicks, kumkum, roli & pooja kits.',
-    image: webpImage('categories/mandir-essentials'),
-    alt: 'Polished brass diya lamp, camphor tablets, and small bowls of kumkum and roli',
+    image: getCategoryImage('mandir-essentials'),
+    alt: 'Mandir Essentials collection',
     subCategories: ['Kapoor', 'Diya', 'Cotton Wicks', 'Kumkum/Roli/Chandan', 'Pooja Kits'],
   },
   {
@@ -68,8 +68,8 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Pooja Kits',
     shortName: 'Pooja Kits',
     description: 'Ready-to-offer Mandir Pooja & Dargah Ziyarat kits packed cleanly for home or yatra.',
-    image: webpImage('categories/pooja-kits'),
-    alt: 'Arranged devotional pooja and ziyarat kit with brass diya, camphor, chandan and wicks',
+    image: getCategoryImage('pooja-kits'),
+    alt: 'Pooja Kits collection',
     subCategories: ['Daily Pooja', 'Ziyarat Kits', 'Festival Kits'],
   },
   {
@@ -78,8 +78,8 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Festival Specials',
     shortName: 'Festival Specials',
     description: 'Seasonal essentials for Ramzan, Urs, Eid, Jumme ki Raat, Navratri, Diwali, Shivratri & Vaishno Devi Yatra.',
-    image: webpImage('categories/festival-specials'),
-    alt: 'Festive arrangement of earthen clay diyas, marigold blooms, rose petals and brass plate',
+    image: getCategoryImage('festival-specials'),
+    alt: 'Festival Specials collection',
     subCategories: ['Ramzan & Eid', 'Urs & Jumme ki Raat', 'Navratri & Vaishno Devi', 'Diwali & Shivratri'],
   },
   {
@@ -88,8 +88,8 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Gift Sets',
     shortName: 'Gift Sets',
     description: 'Velvet-lined attar gift boxes, premium thali hampers & auspicious festival gift sets.',
-    image: webpImage('categories/gift-sets'),
-    alt: 'Devotional gift box holding crystal attar bottles with golden ribbon',
+    image: getCategoryImage('gift-sets'),
+    alt: 'Gift Sets collection',
     subCategories: ['Attar Boxes', 'Pooja Hampers', 'Ziyarat Combos'],
   },
 ];

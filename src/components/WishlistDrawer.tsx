@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { X, Heart, ShoppingCart, Trash2 } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
+import { handleImageError } from '../config/images';
 
 export const WishlistDrawer: React.FC = () => {
   const {
@@ -66,6 +67,7 @@ export const WishlistDrawer: React.FC = () => {
                     width={64}
                     height={64}
                     loading="lazy"
+                    onError={handleImageError}
                     className="w-16 h-16 rounded-xl object-cover bg-[#F7F1E4]"
                   />
                 </Link>
