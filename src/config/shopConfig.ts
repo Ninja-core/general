@@ -1,8 +1,9 @@
-export const ShahAli = 'Raja kaliveer Enterprises';
+export const ShahAli = 'GenyKart';
 
 export const SHOP_CONFIG = {
   name: ShahAli,
   shortName: ShahAli,
+  logo: '/images/brand/genykart-logo.webp',
   tagline: 'Mandir & Dargah Essentials',
   locationTagline: 'SWANKHA · JAMMU (J&K)',
   address: 'Add. Swankha, Near Kabir Mandir',
@@ -43,7 +44,7 @@ export const SHOP_CONFIG = {
   seo: {
     defaultTitle: `${ShahAli} | Mandir & Dargah Religious Essentials in Jammu`,
     defaultDescription: `${ShahAli} in Swankha, Jammu — Pure alcohol-free Kannauj attar, dhoop, agarbatti, dargah chadar, tasbeeh, prayer caps, pooja samagri & festival kits with same-day Jammu delivery.`,
-    keywords: 'attar shop in Jammu, dargah chadar Jammu, pooja samagri Jammu, Raja kaliveer Enterprises Jammu, Mandir essentials Jammu, Dargah essentials Jammu, Vaishno Devi pooja kit',
+    keywords: 'attar shop in Jammu, dargah chadar Jammu, pooja samagri Jammu, GenyKart Jammu, Mandir essentials Jammu, Dargah essentials Jammu, Vaishno Devi pooja kit',
     siteUrl: 'https://shahali-jammu.in',
   },
   features: [

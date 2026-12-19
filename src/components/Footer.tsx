@@ -16,13 +16,13 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/favicon.svg"
-                alt={ShahAli}
+                src={SHOP_CONFIG.logo}
+                alt={`${ShahAli} logo`}
                 width={44}
                 height={44}
                 loading="lazy"
                 onError={handleImageError}
-                className="w-11 h-11 rounded-xl border border-white/15"
+                className="w-11 h-11 rounded-full object-cover border border-white/15 bg-white"
               />
               <div>
                 <span className="font-serif font-bold text-xl text-white tracking-tight leading-tight block">
