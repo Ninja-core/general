@@ -79,11 +79,19 @@ export const ContactSection: React.FC = () => {
                     <span className="font-semibold block text-[#12372A]">Phone &amp; WhatsApp</span>
                     <a
                       href={`tel:${SHOP_CONFIG.phone}`}
-                      className="text-[#12372A] hover:text-[#E87722] font-semibold"
+                      className="text-[#12372A] hover:text-[#E87722] font-semibold block"
                     >
-                      {SHOP_CONFIG.phone}
+                      Phone: {SHOP_CONFIG.phone}
                     </a>
-                    <span className="text-xs text-[#26352D]/65 block">
+                    <a
+                      href={directWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#15803D] hover:text-[#E87722] font-semibold block mt-0.5"
+                    >
+                      WhatsApp: {SHOP_CONFIG.whatsappDisplay}
+                    </a>
+                    <span className="text-xs text-[#26352D]/65 block mt-0.5">
                       Same-day Jammu order desk
                     </span>
                   </div>
