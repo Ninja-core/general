@@ -10,7 +10,8 @@ export const SHOP_CONFIG = {
   fullAddress: `${ShahAli}, Add. Swankha, Near Kabir Mandir, Swankha, Jammu & Kashmir`,
   landmark: 'Near Kabir Mandir',
   phone: '+91 94191 88320',
-  whatsappNumber: '919419188320',
+  whatsappNumber: '919086790040',
+  whatsappDisplay: '+91 90867 90040',
   email: 'care@shahali-jammu.in',
   announcementBar: 'Free delivery in Jammu on orders above ₹499 · Same-day dispatch from Swankha',
   timings: {
