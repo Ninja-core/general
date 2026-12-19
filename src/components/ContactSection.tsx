@@ -43,13 +43,13 @@ export const ContactSection: React.FC = () => {
             <div className="bg-[#FFFDF8] rounded-2xl p-5 sm:p-6 border border-[#E8E1D3] shadow-xs">
               <div className="flex items-center gap-3.5 mb-5">
                 <img
-                  src="/favicon.svg"
-                  alt={ShahAli}
+                  src={SHOP_CONFIG.logo}
+                  alt={`${ShahAli} logo`}
                   width={48}
                   height={48}
                   loading="lazy"
                   onError={handleImageError}
-                  className="w-12 h-12 rounded-2xl"
+                  className="w-12 h-12 rounded-full object-cover bg-white"
                 />
                 <div>
                   <h3 className="font-serif text-xl font-bold text-[#12372A]">

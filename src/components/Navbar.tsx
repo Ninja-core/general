@@ -121,13 +121,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchChange, searchTerm = '' 
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
               <img
-                src="/favicon.svg"
-                alt={`${ShahAli} emblem`}
+                src={SHOP_CONFIG.logo}
+                alt={`${ShahAli} logo`}
                 width={40}
                 height={40}
                 loading="lazy"
                 onError={handleImageError}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-xs transition-transform group-hover:scale-105"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover shadow-xs transition-transform group-hover:scale-105 bg-white"
               />
               <div className="flex flex-col">
                 <span className="font-serif font-bold text-lg sm:text-xl text-[#12372A] tracking-tight leading-none">
@@ -516,7 +516,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchChange, searchTerm = '' 
           <aside className="fixed top-0 left-0 bottom-0 w-[85%] max-w-xs bg-[#FAF5EC] z-10 flex flex-col shadow-2xl overflow-y-auto">
             <div className="p-4 border-b border-[#E8E1D3] flex items-center justify-between bg-[#FFFDF8]">
               <div className="flex items-center gap-2.5">
-                <img src="/favicon.svg" alt={ShahAli} width={36} height={36} loading="lazy" onError={handleImageError} className="w-9 h-9 rounded-xl" />
+                <img src={SHOP_CONFIG.logo} alt={`${ShahAli} logo`} width={36} height={36} loading="lazy" onError={handleImageError} className="w-9 h-9 rounded-full object-cover bg-white" />
                 <div>
                   <span className="font-serif font-bold text-lg text-[#12372A] block leading-none">
                     {ShahAli}
